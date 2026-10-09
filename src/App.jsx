@@ -2,11 +2,18 @@ import { MessageCircle } from 'lucide-react';
 import { whatsappLink } from './data';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
+import SmoothScroll from './components/SmoothScroll';
+import CommandPalette from './components/CommandPalette';
+import PerformanceLive from './components/PerformanceLive';
+import PlanFinder from './components/PlanFinder';
+import TerminalSection from './components/TerminalSection';
 import { ScrollProgress, CursorGlow, BackToTop } from './components/Effects';
 import { Marquee, Stats, Services, Projects, Process, Plans, Faq, Contact } from './components/Sections';
 
 const App = () => (
   <div className="font-sans text-gray-200 bg-brand-dark selection:bg-brand-primary selection:text-black overflow-x-hidden">
+    <SmoothScroll />
+    <CommandPalette />
     <ScrollProgress />
     <CursorGlow />
     <Navbar />
@@ -18,7 +25,10 @@ const App = () => (
       <Services />
       <Projects />
       <Process />
+      <PerformanceLive />
+      <PlanFinder />
       <Plans />
+      <TerminalSection />
       <Faq />
     </main>
 

@@ -1,21 +1,21 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import Typewriter from 'typewriter-effect';
 import { Code2, Rocket, Github, Linkedin } from 'lucide-react';
 import { GITHUB_URL, LINKEDIN_URL, typewriterStrings } from '../data';
 import { prefersReducedMotion } from '../utils';
+import TypeLoop from './TypeLoop';
 
-// Partículas carregadas sob demanda: tira ~100kb do bundle inicial
-const ParticlesBg = lazy(() => import('./ParticlesBg'));
+// Shader WebGL carregado sob demanda (fora do bundle inicial)
+const ShaderBackground = lazy(() => import('./ShaderBackground'));
 
 const Hero = () => {
-  const [showParticles, setShowParticles] = useState(false);
+  const [showBg, setShowBg] = useState(false);
   useEffect(() => {
     if (prefersReducedMotion()) return;
     // espera o navegador ficar ocioso para não competir com o primeiro render
     const id = 'requestIdleCallback' in window
-      ? window.requestIdleCallback(() => setShowParticles(true))
-      : setTimeout(() => setShowParticles(true), 300);
+      ? window.requestIdleCallback(() => setShowBg(true))
+      : setTimeout(() => setShowBg(true), 300);
     return () => ('cancelIdleCallback' in window ? window.cancelIdleCallback(id) : clearTimeout(id));
   }, []);
 
@@ -23,12 +23,12 @@ const Hero = () => {
     <section className="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-grid opacity-40" />
-        {showParticles && (
+        {showBg && (
           <Suspense fallback={null}>
-            <ParticlesBg />
+            <ShaderBackground />
           </Suspense>
         )}
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-brand-dark/80 to-brand-dark" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-brand-dark/30 to-brand-dark" />
       </div>
 
       <div className="container mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center relative z-10">
@@ -43,14 +43,10 @@ const Hero = () => {
 
           <p className="font-mono text-sm text-brand-primary mb-3 tracking-wide">Raphael Yankous · Yankous Dev Web</p>
 
-          <h1 className="text-5xl md:text-7xl font-black leading-[1.05] mb-6 text-white min-h-[2.2em]">
+          <h1 className="text-5xl md:text-7xl font-black leading-[1.05] mb-6 text-white">
             {/* texto estável para buscadores e leitores de tela; o typewriter é só visual */}
             <span className="sr-only">Raphael Yankous, desenvolvedor web: criação de sites e sistemas que geram resultado</span>
-            <span aria-hidden="true" className="text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-brand-secondary">
-              <Typewriter
-                options={{ strings: typewriterStrings, autoStart: true, loop: true, delay: 45, deleteSpeed: 25, pauseFor: 2200 }}
-              />
-            </span>
+            <TypeLoop strings={typewriterStrings} />
           </h1>
 
           <p className="text-gray-400 text-lg mb-8 leading-relaxed max-w-xl border-l-2 border-brand-primary pl-6">

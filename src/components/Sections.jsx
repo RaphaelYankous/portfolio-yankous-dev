@@ -8,6 +8,7 @@ import {
   stats, stack, projects, process, plans, faqs, GITHUB_URL, LINKEDIN_URL, whatsappLink,
 } from '../data';
 import { CountUp, SpotlightCard, Tilt } from './Effects';
+import Scramble from './Scramble';
 
 const reveal = {
   initial: { opacity: 0, y: 30 },
@@ -18,7 +19,7 @@ const reveal = {
 const SectionTitle = ({ kicker, title, subtitle, center, accent = 'text-brand-primary' }) => (
   <div className={`mb-16 ${center ? 'text-center' : ''}`}>
     <span className={`${accent} font-bold tracking-widest uppercase text-xs`}>{kicker}</span>
-    <h2 className="text-4xl md:text-5xl font-bold text-white mt-2">{title}</h2>
+    <h2 className="text-4xl md:text-5xl font-bold text-white mt-2"><Scramble text={title} /></h2>
     {subtitle && <p className="text-gray-400 mt-4 max-w-xl mx-auto">{subtitle}</p>}
   </div>
 );
