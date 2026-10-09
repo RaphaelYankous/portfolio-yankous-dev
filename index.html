@@ -1,28 +1,113 @@
 <!doctype html>
-<html lang="pt-br" class="scroll-smooth">
+<html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    
-    <link rel="icon" type="image/png" href="/logo.jpg" />
-    
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
-    <title>DevStudio | Engenharia de Software & Design</title>
-    
-    <meta name="description" content="Desenvolvimento de sites de alta performance, sistemas web e landing pages que convertem. Engenharia de software e design futurista." />
-    
+
+    <!-- SEO básico -->
+    <title>Yankous | Raphael Yankous – Desenvolvedor Web e Criação de Sites</title>
+    <meta name="description" content="Raphael Yankous (Yankous Dev Web): desenvolvedor web Full Stack. Criação de sites, landing pages e sistemas de alta performance que geram resultado. Peça seu orçamento." />
+    <meta name="keywords" content="Yankous, Raphael Yankous, Yankous Dev Web, desenvolvedor web, criação de sites, landing page, desenvolvedor React, freelancer" />
+    <meta name="author" content="Raphael Yankous" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href="https://www.yankousdevweb.com.br/" />
+    <meta name="theme-color" content="#050505" />
+    <meta name="color-scheme" content="dark" />
+
+    <!-- Ícones / PWA -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <!-- Open Graph / Twitter -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="DevStudio | Raphael Yankous" />
-    <meta property="og:description" content="Transforme sua presença digital com sites ultra tecnológicos e alta performance." />
-    <meta property="og:image" content="/public/ac15dae3e1ebe1a151b26de806db9999.png" />
-    <meta property="og:url" content="https://seu-site.vercel.app/" />
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <meta property="og:site_name" content="Raphael Yankous" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Raphael Yankous | Desenvolvedor Web Full Stack" />
+    <meta property="og:description" content="Sites, landing pages e sistemas de alta performance que geram resultado." />
+    <meta property="og:url" content="https://www.yankousdevweb.com.br/" />
+    <meta property="og:image" content="https://www.yankousdevweb.com.br/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Raphael Yankous – Desenvolvedor Web Full Stack" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Raphael Yankous | Desenvolvedor Web Full Stack" />
+    <meta name="twitter:description" content="Sites, landing pages e sistemas de alta performance que geram resultado." />
+    <meta name="twitter:image" content="https://www.yankousdevweb.com.br/og-image.png" />
+
+    <!-- Dados estruturados (ajuda o Google a entender quem é "Yankous") -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://www.yankousdevweb.com.br/#website",
+          "url": "https://www.yankousdevweb.com.br/",
+          "name": "Raphael Yankous",
+          "alternateName": ["Yankous", "Yankous Dev Web", "YankousDevWeb"],
+          "inLanguage": "pt-BR",
+          "publisher": { "@id": "https://www.yankousdevweb.com.br/#person" }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://www.yankousdevweb.com.br/#person",
+          "name": "Raphael Yankous",
+          "alternateName": "Yankous",
+          "url": "https://www.yankousdevweb.com.br/",
+          "image": "https://www.yankousdevweb.com.br/perfil.png",
+          "jobTitle": "Desenvolvedor Web Full Stack",
+          "knowsAbout": ["React", "Next.js", "Node.js", "Tailwind CSS", "SEO técnico", "Landing pages", "Desenvolvimento web"],
+          "sameAs": [
+            "https://github.com/RaphaelYankous",
+            "https://www.linkedin.com/in/raphael-yankous-machado-clemente-7bb750191/"
+          ]
+        },
+        {
+          "@type": "ProfessionalService",
+          "@id": "https://www.yankousdevweb.com.br/#service",
+          "name": "Yankous Dev Web",
+          "url": "https://www.yankousdevweb.com.br/",
+          "image": "https://www.yankousdevweb.com.br/og-image.png",
+          "description": "Criação de sites, landing pages e sistemas web de alta performance.",
+          "founder": { "@id": "https://www.yankousdevweb.com.br/#person" },
+          "areaServed": { "@type": "Country", "name": "Brasil" },
+          "telephone": "+55-31-99379-0633",
+          "priceRange": "R$ 1.200 – R$ 2.800",
+          "makesOffer": [
+            { "@type": "Offer", "name": "Plano START – Landing Page", "price": "1200", "priceCurrency": "BRL" },
+            { "@type": "Offer", "name": "Plano PRO – Design Exclusivo", "price": "1900", "priceCurrency": "BRL" },
+            { "@type": "Offer", "name": "Plano AUTHORITY – SEO Avançado", "price": "2800", "priceCurrency": "BRL" }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <!-- Performance: fontes com display=swap e preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@400&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body class="bg-[#050505] text-white">
-    <div id="root"></div>
+    <!-- Conteúdo estático: lido por buscadores e redes sociais antes do JS; o React substitui ao carregar -->
+    <div id="root">
+      <main style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center;background:#050505;color:#fff;font-family:Inter,system-ui,sans-serif">
+        <h1 style="font-size:clamp(2rem,6vw,3.5rem);margin:0">Raphael Yankous</h1>
+        <p style="margin:0;color:#00f2ff;font-weight:700">Desenvolvedor Web Full Stack · Yankous Dev Web</p>
+        <p style="margin:0;max-width:560px;color:#9ca3af">Criação de sites, landing pages e sistemas de alta performance que geram resultado.</p>
+        <nav style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center">
+          <a style="color:#00f2ff" href="#projetos">Projetos</a>
+          <a style="color:#00f2ff" href="#planos">Planos</a>
+          <a style="color:#00f2ff" href="#contato">Contato</a>
+        </nav>
+      </main>
+    </div>
+    <noscript>Ative o JavaScript para ver o portfólio completo de Raphael Yankous.</noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

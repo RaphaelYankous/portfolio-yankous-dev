@@ -1,14 +1,50 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+html {
+  scroll-behavior: smooth;
+  background-color: #050505;
+}
+
 body {
   background-color: #050505;
   color: #ffffff;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
-html {
-  scroll-behavior: smooth;
-  background-color: #050505; 
+
+/* Scrollbar customizada */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #050505; }
+::-webkit-scrollbar-thumb { background: linear-gradient(#00f2ff, #bd00ff); border-radius: 8px; }
+
+/* Grade sutil no fundo do hero */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+}
+
+/* Cursor do typewriter na cor da marca */
+.Typewriter__cursor { color: #00f2ff; -webkit-text-fill-color: #00f2ff; }
+
+/* Spotlight que segue o mouse */
+.spotlight-glow {
+  background: radial-gradient(350px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 242, 255, 0.14), transparent 60%);
+}
+.spotlight:hover .spotlight-glow { opacity: 1; }
+
+:focus-visible { outline: 2px solid #00f2ff; outline-offset: 3px; border-radius: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
