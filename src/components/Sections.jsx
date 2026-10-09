@@ -45,7 +45,7 @@ export const Stats = () => (
       {stats.map((s, i) => (
         <motion.div key={s.label} {...reveal} transition={{ delay: i * 0.1 }} className="text-center">
           <div className="text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-brand-primary to-brand-secondary">
-            <CountUp to={s.value} suffix={s.suffix} />
+            {s.text ?? <CountUp to={s.value} suffix={s.suffix} />}
           </div>
           <p className="text-xs uppercase tracking-widest text-gray-500 mt-2">{s.label}</p>
         </motion.div>

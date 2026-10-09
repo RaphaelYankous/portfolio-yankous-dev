@@ -23,7 +23,7 @@ export const typewriterStrings = [
 
 // Só fatos verificáveis: nada de números inventados.
 export const stats = [
-  { value: 4, suffix: '', label: 'Cases no portfólio' },
+  { text: 'Multissetor', label: 'Engenharia, educação e finanças' },
   { value: 3, suffix: '', label: 'Planos sob medida' },
   { value: 100, suffix: '%', label: 'Mobile-first' },
   { value: 1, suffix: ' mês', label: 'Suporte grátis no PRO' },
