@@ -1,10 +1,8 @@
 import { useEffect, useState } from 'react';
-import { prefersReducedMotion } from '../utils';
 
 const TYPE_MS = 45;
 const DELETE_MS = 25;
 const PAUSE_MS = 2200;
-const REDUCED_SWAP_MS = 4000;
 
 /**
  * Typewriter sem layout shift: a frase completa é renderizada desde o início e a parte
@@ -15,17 +13,8 @@ const TypeLoop = ({ strings }) => {
   const [index, setIndex] = useState(0);
   const [count, setCount] = useState(0);
   const [deleting, setDeleting] = useState(false);
-  const reduced = prefersReducedMotion();
 
   useEffect(() => {
-    // movimento reduzido: sem digitar/apagar, só troca a frase inteira de tempos em tempos
-    if (!reduced) return;
-    const id = setInterval(() => setIndex((i) => (i + 1) % strings.length), REDUCED_SWAP_MS);
-    return () => clearInterval(id);
-  }, [reduced, strings.length]);
-
-  useEffect(() => {
-    if (reduced) return;
     const full = strings[index].length;
     let timer;
     if (!deleting && count < full) timer = setTimeout(() => setCount((c) => c + 1), TYPE_MS);
@@ -38,11 +27,11 @@ const TypeLoop = ({ strings }) => {
       }, 300);
     }
     return () => clearTimeout(timer);
-  }, [count, deleting, index, strings, reduced]);
+  }, [count, deleting, index, strings]);
 
   const text = strings[index];
-  const typed = reduced ? text : text.slice(0, count);
-  const rest = reduced ? '' : text.slice(count);
+  const typed = text.slice(0, count);
+  const rest = text.slice(count);
 
   return (
     <span aria-hidden="true" className="hero-gradient grid">
