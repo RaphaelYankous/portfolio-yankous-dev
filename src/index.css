@@ -3,14 +3,19 @@
 @tailwind utilities;
 
 html {
-  scroll-behavior: smooth;
   background-color: #050505;
 }
+
+/* Lenis assume a rolagem; sem ele cai no smooth nativo */
+html:not(.lenis) { scroll-behavior: smooth; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
 
 body {
   background-color: #050505;
   color: #ffffff;
-  font-family: 'Inter', system-ui, sans-serif;
+  font-family: 'Inter Variable', Inter, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -29,8 +34,26 @@ body {
   -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
 }
 
-/* Cursor do typewriter na cor da marca */
-.Typewriter__cursor { color: #00f2ff; -webkit-text-fill-color: #00f2ff; }
+/* Frase do hero: gradiente de texto + cursor que não ocupa largura (não empurra o texto) */
+.hero-gradient {
+  background: linear-gradient(90deg, #00f2ff, #bd00ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+.type-caret { position: relative; display: inline-block; width: 0; height: 0.9em; vertical-align: -0.08em; }
+.type-caret::after {
+  content: '';
+  position: absolute;
+  left: 0.04em;
+  top: 0;
+  width: 0.06em;
+  height: 100%;
+  background: #00f2ff;
+  animation: caret 1s steps(1) infinite;
+}
+@keyframes caret { 50% { opacity: 0; } }
 
 /* Spotlight que segue o mouse */
 .spotlight-glow {
@@ -41,7 +64,7 @@ body {
 :focus-visible { outline: 2px solid #00f2ff; outline-offset: 3px; border-radius: 4px; }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html:not(.lenis) { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

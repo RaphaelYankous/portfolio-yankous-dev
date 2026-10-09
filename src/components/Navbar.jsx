@@ -60,6 +60,15 @@ const Navbar = () => {
           ))}
         </div>
 
+        <button
+          onClick={() => window.dispatchEvent(new Event('open-command-palette'))}
+          aria-label="Abrir paleta de comandos"
+          className="hidden lg:flex items-center gap-1 text-xs font-mono text-gray-500 border border-white/10 rounded px-2 py-1.5 hover:text-brand-primary hover:border-brand-primary/40 transition-colors"
+        >
+          <kbd>Ctrl</kbd>
+          <kbd>K</kbd>
+        </button>
+
         <a
           href={whatsappLink('Olá! Vim pelo seu portfólio e quero um orçamento.')}
           target="_blank"

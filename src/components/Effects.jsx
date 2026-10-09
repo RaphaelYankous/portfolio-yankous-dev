@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useSpring, useMotionValue, useTransform, animate, useInView } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
 
-import { prefersReducedMotion } from '../utils';
+import { prefersReducedMotion, scrollToTop } from '../utils';
 
 /** Barra de progresso de scroll no topo da página */
 export const ScrollProgress = () => {
@@ -55,7 +55,7 @@ export const BackToTop = () => {
   return (
     <motion.button
       aria-label="Voltar ao topo"
-      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+      onClick={scrollToTop}
       initial={false}
       animate={{ opacity: show ? 1 : 0, scale: show ? 1 : 0.6, pointerEvents: show ? 'auto' : 'none' }}
       className="fixed bottom-6 left-6 z-50 p-3 rounded-full bg-black/70 backdrop-blur border border-white/10 text-brand-primary hover:bg-brand-primary hover:text-black transition-colors"
