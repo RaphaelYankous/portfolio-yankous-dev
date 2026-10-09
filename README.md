@@ -1,6 +1,6 @@
-# 💻 DevStudio - Portfólio & Agência Digital
+# 💻 Raphael Yankous - Portfólio (Yankous Dev Web)
 
-Este repositório contém o código-fonte do meu portfólio profissional (atuando como **DevStudio**), desenvolvido para apresentar soluções de engenharia de software de alta performance.
+Este repositório contém o código-fonte do meu portfólio profissional (**Yankous Dev Web**), desenvolvido para apresentar soluções de engenharia de software de alta performance.
 
 O projeto é uma **Landing Page** com estética "Ultra Tech" (Cyberpunk/Neon), projetada para transmitir autoridade técnica, atrair clientes B2B e exibir cases de sucesso com interatividade avançada.
 
@@ -20,7 +20,7 @@ O projeto foi construído utilizando uma stack moderna focada em performance e e
 ## ✨ Destaques do Projeto
 
 * **Identidade Visual Tech**: Paleta de cores Neon (`brand-primary: #00f2ff`, `brand-secondary: #bd00ff`) sobre fundo Dark profundo, reforçando a inovação.
-* **Experiência Interativa (Hover)**: Cards de projetos que revelam **GIFs animados** automaticamente ao passar o mouse, simulando o uso real das aplicações.
+* **Experiência Interativa (Hover)**: Cards de projetos que revelam **vídeos de preview** (WebM/MP4, carregados sob demanda) ao passar o mouse, simulando o uso real das aplicações.
 * **Elemento 3D (Hero)**: Card flutuante com código (`profile.tsx`) na seção inicial, destacando a expertise em desenvolvimento.
 * **Fundo Dinâmico**: Partículas conectadas (`tsparticles-slim`) reagindo ao mouse, criando imersão sem comprometer a performance.
 * **Seções Estratégicas**:
@@ -42,3 +42,19 @@ O projeto foi construído utilizando uma stack moderna focada em performance e e
 ├── tailwind.config.cjs  # Configuração de Cores da Marca (Brand Colors)
 ├── vite.config.js       # Configuração do Vite
 └── package.json         # Dependências e scripts
+
+## ⚙️ Por trás dos panos
+
+* **SEO**: title/description focados em "Yankous", dados estruturados JSON-LD (Person, WebSite, ProfessionalService), Open Graph 1200x630, canonical, sitemap e robots.
+* **Performance**: partículas via `lazy` + `requestIdleCallback`, vídeos só baixam no hover, chunks de vendor separados, imagens `lazy`.
+* **Deploy (Vercel)**: `vercel.json` com redirect para `www`, headers de segurança e cache imutável em `/assets`.
+* **Acessibilidade**: `prefers-reduced-motion`, foco visível, `aria-*`, h1 estável para leitores de tela.
+
+## ▶️ Rodando
+
+```bash
+npm install
+npm run dev      # desenvolvimento
+npm run build    # produção (dist/)
+npm run lint
+```
