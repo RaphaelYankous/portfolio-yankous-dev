@@ -15,9 +15,15 @@ const CommandPalette = () => {
   const [index, setIndex] = useState(0);
   const [toast, setToast] = useState('');
   const inputRef = useRef(null);
+  const returnFocusRef = useRef(null);
 
   const close = () => setIsOpen(false);
-  const flash = (msg) => { setToast(msg); setTimeout(() => setToast(''), 1800); };
+  // o aviso some sozinho; o timer é cancelado se o componente desmontar ou o aviso mudar
+  useEffect(() => {
+    if (!toast) return;
+    const id = setTimeout(() => setToast(''), 1800);
+    return () => clearTimeout(id);
+  }, [toast]);
 
   const commands = useMemo(() => {
     const list = [
@@ -31,7 +37,7 @@ const CommandPalette = () => {
       {
         group: 'Ações', label: 'Copiar link do site', icon: Link2,
         run: async () => {
-          try { await navigator.clipboard.writeText(window.location.origin); flash('Link copiado!'); } catch { flash('Não foi possível copiar'); }
+          try { await navigator.clipboard.writeText(window.location.origin); setToast('Link copiado!'); } catch { setToast('Não foi possível copiar'); }
         },
       },
     ];
@@ -58,7 +64,16 @@ const CommandPalette = () => {
     };
   }, []);
 
-  useEffect(() => { if (isOpen) inputRef.current?.focus(); }, [isOpen]);
+  // ao abrir, guarda quem tinha o foco; ao fechar, devolve o foco para lá
+  useEffect(() => {
+    if (isOpen) {
+      returnFocusRef.current = document.activeElement;
+      inputRef.current?.focus();
+    } else if (returnFocusRef.current) {
+      returnFocusRef.current.focus?.({ preventScroll: true });
+      returnFocusRef.current = null;
+    }
+  }, [isOpen]);
 
   const onInputKey = (e) => {
     const n = Math.max(results.length, 1);
@@ -92,29 +107,41 @@ const CommandPalette = () => {
                   placeholder="Digite um comando ou seção…"
                   className="w-full bg-transparent py-4 text-sm text-white placeholder-gray-500 outline-none focus-visible:outline-none"
                   aria-label="Buscar comando"
+                  role="combobox"
+                  aria-expanded="true"
+                  aria-controls="command-list"
+                  aria-autocomplete="list"
+                  aria-activedescendant={results[index] ? `command-${index}` : undefined}
                 />
                 <kbd className="text-[10px] font-mono text-gray-500 border border-white/10 rounded px-1.5 py-0.5">ESC</kbd>
               </div>
 
-              <ul className="max-h-[50vh] overflow-y-auto py-2" role="listbox">
-                {results.length === 0 && <li className="px-4 py-6 text-center text-sm text-gray-500">Nada encontrado</li>}
+              {/* padrão combobox: o foco fica no input e a opção ativa é indicada por aria-activedescendant */}
+              <ul id="command-list" className="max-h-[50vh] overflow-y-auto py-2" role="listbox" aria-label="Comandos">
+                {results.length === 0 && <li role="presentation" className="px-4 py-6 text-center text-sm text-gray-500">Nada encontrado</li>}
                 {results.map((c, i) => {
                   const Icon = c.icon;
                   const showGroup = i === 0 || results[i - 1].group !== c.group;
-                  return (
-                    <li key={c.group + c.label} role="option" aria-selected={i === index}>
-                      {showGroup && <div className="px-4 pt-2 pb-1 text-[10px] uppercase tracking-widest text-gray-600">{c.group}</div>}
-                      <button
-                        onMouseEnter={() => setIndex(i)}
-                        onClick={c.run}
-                        className={`w-full flex items-center gap-3 px-4 py-2.5 text-sm text-left transition-colors ${i === index ? 'bg-brand-primary/10 text-brand-primary' : 'text-gray-300'}`}
-                      >
-                        <Icon size={16} />
-                        <span className="flex-1">{c.label}</span>
-                        {i === index && <CornerDownLeft size={14} className="opacity-60" />}
-                      </button>
-                    </li>
-                  );
+                  return [
+                    showGroup && (
+                      <li key={`group-${c.group}`} role="presentation" className="px-4 pt-2 pb-1 text-[10px] uppercase tracking-widest text-gray-600">
+                        {c.group}
+                      </li>
+                    ),
+                    <li
+                      key={c.group + c.label}
+                      id={`command-${i}`}
+                      role="option"
+                      aria-selected={i === index}
+                      onMouseEnter={() => setIndex(i)}
+                      onClick={c.run}
+                      className={`flex items-center gap-3 px-4 py-2.5 text-sm cursor-pointer transition-colors ${i === index ? 'bg-brand-primary/10 text-brand-primary' : 'text-gray-300'}`}
+                    >
+                      <Icon size={16} aria-hidden="true" />
+                      <span className="flex-1">{c.label}</span>
+                      {i === index && <CornerDownLeft size={14} className="opacity-60" aria-hidden="true" />}
+                    </li>,
+                  ];
                 })}
               </ul>
             </motion.div>

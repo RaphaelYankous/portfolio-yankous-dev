@@ -6,7 +6,7 @@ import { Gauge } from 'lucide-react';
 const METRICS = [
   { key: 'fcp', label: 'FCP', hint: 'Primeira renderização', unit: 's', limits: [1.8, 3.0], digits: 2 },
   { key: 'lcp', label: 'LCP', hint: 'Maior elemento visível', unit: 's', limits: [2.5, 4.0], digits: 2 },
-  { key: 'cls', label: 'CLS', hint: 'Estabilidade do layout', unit: '', limits: [0.1, 0.25], digits: 3 },
+  { key: 'cls', label: 'CLS', hint: 'Estabilidade do layout (até agora)', unit: '', limits: [0.1, 0.25], digits: 3 },
   { key: 'ttfb', label: 'TTFB', hint: 'Resposta do servidor', unit: 's', limits: [0.8, 1.8], digits: 2 },
 ];
 
@@ -39,9 +39,14 @@ const PerformanceLive = () => {
       const fcp = entries.find((e) => e.name === 'first-contentful-paint');
       if (fcp) set({ fcp: fcp.startTime / 1000 });
     });
+    // como no web-vitals: o LCP para de ser atualizado na primeira interação do usuário
+    let lcpFinal = false;
+    const finalizeLcp = () => { lcpFinal = true; };
+    const inputEvents = ['keydown', 'pointerdown'];
+    inputEvents.forEach((ev) => window.addEventListener(ev, finalizeLcp, { once: true, capture: true }));
     observe('largest-contentful-paint', (entries) => {
       const last = entries[entries.length - 1];
-      if (last) set({ lcp: last.startTime / 1000 });
+      if (last && !lcpFinal) set({ lcp: last.startTime / 1000 });
     });
 
     let cls = 0;
@@ -51,11 +56,13 @@ const PerformanceLive = () => {
     });
     set({ cls: 0 });
 
-    return () => observers.forEach((o) => o.disconnect());
+    return () => {
+      observers.forEach((o) => o.disconnect());
+      inputEvents.forEach((ev) => window.removeEventListener(ev, finalizeLcp, { capture: true }));
+    };
   }, []);
 
-  const measured = METRICS.filter((x) => m[x.key] !== undefined);
-  if (measured.length < 2) return null;
+  // a seção é renderizada desde o início (com "—") para não empurrar o conteúdo quando as métricas chegam
 
   return (
     <section aria-label="Desempenho desta página" className="py-20 relative z-10 border-t border-white/5">

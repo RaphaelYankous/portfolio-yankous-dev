@@ -225,7 +225,7 @@ export const Plans = () => (
           >
             {plan.highlight && (
               <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-brand-primary text-black text-xs font-bold px-4 py-1 rounded-full uppercase tracking-widest whitespace-nowrap">
-                Mais Escolhido
+                Recomendado
               </div>
             )}
 
