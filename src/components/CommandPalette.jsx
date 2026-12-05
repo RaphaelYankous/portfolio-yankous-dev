@@ -125,8 +125,9 @@ const CommandPalette = () => {
       <AnimatePresence>
         {toast && (
           <motion.div
-            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-            className="fixed bottom-24 left-1/2 -translate-x-1/2 z-[110] bg-brand-primary text-black text-xs font-bold px-4 py-2 rounded-full"
+            // centraliza pelo framer (x: -50%): uma classe -translate-x seria sobrescrita pelo transform animado
+            initial={{ opacity: 0, x: '-50%', y: 20 }} animate={{ opacity: 1, x: '-50%', y: 0 }} exit={{ opacity: 0, x: '-50%' }}
+            className="fixed bottom-24 left-1/2 z-[110] bg-brand-primary text-black text-xs font-bold px-4 py-2 rounded-full"
           >
             {toast}
           </motion.div>

@@ -141,7 +141,7 @@ export const Projects = () => (
               <Tilt className="h-full">
                 <Wrapper
                   {...linkProps}
-                  className="group relative bg-[#0a0a0a] rounded-2xl overflow-hidden border border-white/10 hover:border-brand-primary/50 transition-colors duration-500 flex flex-col h-full block"
+                  className="group relative bg-[#0a0a0a] rounded-2xl overflow-hidden border border-white/10 hover:border-brand-primary/50 transition-colors duration-500 flex flex-col h-full"
                 >
                   <div className="h-64 overflow-hidden relative bg-gray-900">
                     <div className="absolute inset-0 bg-brand-dark/20 group-hover:bg-transparent transition-all duration-500 z-20 pointer-events-none" />
@@ -213,13 +213,14 @@ export const Plans = () => (
 
       <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto items-stretch">
         {plans.map((plan, i) => (
+          // a elevação do destaque fica num wrapper: o framer-motion sobrescreve o transform do motion.div
+          <div key={plan.name} className={plan.highlight ? 'md:-translate-y-4' : undefined}>
           <motion.div
-            key={plan.name}
             {...reveal}
             transition={{ delay: i * 0.15 }}
             whileHover={{ y: -8 }}
-            className={`relative bg-[#0a0a0a] rounded-2xl p-8 border ${
-              plan.highlight ? 'border-brand-primary shadow-[0_0_40px_rgba(0,242,255,0.12)] md:-translate-y-4' : 'border-white/10'
+            className={`relative h-full bg-[#0a0a0a] rounded-2xl p-8 border ${
+              plan.highlight ? 'border-brand-primary shadow-[0_0_40px_rgba(0,242,255,0.12)]' : 'border-white/10'
             } hover:border-brand-primary/50 transition-colors duration-300 flex flex-col`}
           >
             {plan.highlight && (
@@ -256,6 +257,7 @@ export const Plans = () => (
               <MessageCircle size={18} /> Contratar
             </a>
           </motion.div>
+          </div>
         ))}
       </div>
     </div>
