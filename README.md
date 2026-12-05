@@ -3,7 +3,8 @@
 Este repositório contém o código-fonte do meu portfólio profissional (**Yankous Dev Web**), desenvolvido para apresentar soluções de engenharia de software de alta performance.
 
 O projeto é uma **Landing Page** com estética "Ultra Tech" (Cyberpunk/Neon), projetada para transmitir autoridade técnica, atrair clientes B2B e exibir cases de sucesso com interatividade avançada.
-n🌐 **Site no ar:** https://www.yankousdevweb.com.br/
+
+🌐 **Site no ar:** https://www.yankousdevweb.com.br/
 
 <img width="100%" alt="Preview do Portfólio" src="public/pagina.jpg" />
 
