@@ -23,6 +23,11 @@ describe('dados do site', () => {
     expect(plans.filter((p) => p.highlight)).toHaveLength(1);
   });
 
+  it('cada plano acima do START inclui o plano anterior', () => {
+    expect(plans[0].includes).toBeUndefined();
+    plans.slice(1).forEach((p, i) => expect(p.includes).toBe(plans[i].name));
+  });
+
   it('todo projeto tem link https e capa', () => {
     projects.forEach((p) => {
       expect(p.link).toMatch(/^https:\/\//);

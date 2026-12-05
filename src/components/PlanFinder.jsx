@@ -80,6 +80,9 @@ const PlanFinder = () => {
                 </div>
                 <p className="text-gray-400 text-sm mb-5">{plan.desc}</p>
                 <ul className="space-y-2 mb-6">
+                  {plan.includes && (
+                    <li className="text-sm font-semibold text-white">Tudo do {plan.includes}, mais:</li>
+                  )}
                   {plan.features.map((f) => (
                     <li key={f} className="flex items-center gap-3 text-sm text-gray-300">
                       <CheckCircle2 size={16} className="text-brand-primary shrink-0" /> {f}

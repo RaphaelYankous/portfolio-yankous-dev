@@ -238,6 +238,9 @@ export const Plans = () => (
             <p className="text-gray-400 text-sm mb-8 leading-relaxed min-h-[3rem]">{plan.desc}</p>
 
             <ul className="space-y-4 mb-8 flex-1">
+              {plan.includes && (
+                <li className="text-sm font-semibold text-white">Tudo do {plan.includes}, mais:</li>
+              )}
               {plan.features.map((feat) => (
                 <li key={feat} className="flex items-center gap-3 text-sm text-gray-300">
                   <CheckCircle2 size={16} className={plan.highlight ? 'text-brand-primary' : 'text-gray-600'} />
