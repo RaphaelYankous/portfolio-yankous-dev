@@ -42,6 +42,7 @@ O projeto foi construído utilizando uma stack moderna focada em performance e e
 ├── tailwind.config.cjs  # Configuração de Cores da Marca (Brand Colors)
 ├── vite.config.js       # Configuração do Vite
 └── package.json         # Dependências e scripts
+```
 
 ## ⚙️ Por trás dos panos
 
