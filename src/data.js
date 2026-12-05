@@ -85,7 +85,7 @@ export const plans = [
     name: 'START',
     price: '1.200',
     desc: 'O essencial para colocar seu negócio online com rapidez e qualidade.',
-    features: ['Landing Page Padrão', 'Design Responsivo (Mobile)', 'Botão de WhatsApp', 'Hospedagem Inclusa (1º ano)'],
+    features: ['Landing Page Padrão', 'Design Responsivo (Mobile)', 'Botão de WhatsApp', 'Hospedagem Inclusa (1º ano)', '1 Rodada de Revisão'],
     highlight: false,
   },
   {
@@ -93,7 +93,7 @@ export const plans = [
     price: '1.900',
     desc: 'Foco total em autoridade e conversão, para quem quer transmitir confiança e receber mais contatos.',
     includes: 'START',
-    features: ['Design Exclusivo & Premium', 'Botão Flutuante (Alta Conversão)', 'Integração Maps & Social', '1 Mês de Suporte Grátis'],
+    features: ['Design Exclusivo & Premium', 'Botão Flutuante (Alta Conversão)', 'Integração Maps & Social', '1 Mês de Suporte Grátis', '2 Rodadas de Revisão'],
     highlight: true,
   },
   {
@@ -101,15 +101,16 @@ export const plans = [
     price: '2.800',
     desc: 'Para quem quer dominar o nicho com tecnologia de ponta.',
     includes: 'PRO',
-    features: ['SEO Técnico (meta tags, schema, sitemap)', 'Página Extra (ex.: Sobre ou Serviços)', 'Animações Premium', 'Configuração de E-mail Pro'],
+    features: ['SEO Técnico (meta tags, schema, sitemap)', 'Página Extra (ex.: Sobre ou Serviços)', 'Animações Premium', 'Configuração de E-mail Pro', '3 Rodadas de Revisão'],
     highlight: false,
   },
 ];
 
 export const faqs = [
   { q: 'Qual o prazo de entrega?', a: 'Depende do plano e do tamanho do projeto. O prazo exato é combinado no briefing, antes de qualquer pagamento.' },
-  { q: 'Como funciona o pagamento?', a: 'Combinamos as condições no briefing, incluindo forma de pagamento e eventual parcelamento. Tudo transparente e por escrito.' },
+  { q: 'Como funciona o pagamento?', a: '50% na aprovação da proposta e 50% na entrega. Forma de pagamento e eventual parcelamento são combinados no briefing, tudo por escrito.' },
   { q: 'O site vai funcionar bem no celular?', a: 'Sim. Todo projeto é desenvolvido mobile-first e testado em diferentes tamanhos de tela.' },
-  { q: 'Preciso ter domínio e hospedagem?', a: 'Não. Ajudo a registrar o domínio e configuro a hospedagem, que vem inclusa no 1º ano em todos os planos. A partir do 2º ano, a renovação é combinada com você, sem surpresa.' },
-  { q: 'Posso pedir alterações depois?', a: 'Claro. Há ajustes durante o desenvolvimento e suporte após o lançamento, conforme o plano escolhido.' },
+  { q: 'Preciso ter domínio e hospedagem?', a: 'Não. Registro o domínio no seu nome (CPF ou CNPJ) e configuro a hospedagem, que vem inclusa no 1º ano em todos os planos. A partir do 2º ano, a manutenção é opcional: a partir de R$ 49/mês, com hospedagem, renovação do domínio, SSL, monitoramento e até 2 pequenas alterações por mês. Se preferir, transfiro tudo para você sem custo.' },
+  { q: 'Posso pedir alterações depois?', a: 'Sim. Cada plano tem rodadas de revisão (1, 2 ou 3), que cobrem ajustes de texto, cor, imagem e ordem das seções dentro do layout aprovado. Mudar o layout ou incluir uma seção nova é orçado à parte. Depois do lançamento, as alterações entram na manutenção.' },
+  { q: 'O site fica no meu nome?', a: 'Sim. O domínio é registrado no seu nome desde o início e, após a quitação, o site é seu: entrego o código quando você quiser.' },
 ];
