@@ -1,43 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { stack, projects, plans, GITHUB_URL, LINKEDIN_URL, whatsappLink } from '../data';
-
-const t = (text, href) => ({ text, href });
-
-const COMMANDS = {
-  help: () => [
-    t('Comandos disponíveis:'),
-    t('  sobre      quem sou eu'),
-    t('  skills     tecnologias que uso'),
-    t('  projetos   cases publicados'),
-    t('  planos     pacotes e valores'),
-    t('  contato    onde me achar'),
-    t('  orcamento  abrir conversa no WhatsApp'),
-    t('  clear      limpar a tela'),
-  ],
-  sobre: () => [
-    t('Raphael Yankous · Desenvolvedor Web Full Stack'),
-    t('Crio sites e sistemas rápidos, responsivos e focados em conversão,'),
-    t('com design futurista e performance como padrão.'),
-  ],
-  skills: () => [t(stack.join(' · '))],
-  projetos: () => projects.map((p) => t(`▸ ${p.title} — ${p.category} (${p.stack})`)),
-  planos: () => plans.map((p) => t(`▸ ${p.name.padEnd(10)} R$ ${p.price},00  ${p.features[0]}`)),
-  contato: () => [
-    t('WhatsApp  → abrir conversa', whatsappLink('Olá! Vim pelo terminal do seu site.')),
-    t('GitHub    → ' + GITHUB_URL, GITHUB_URL),
-    t('LinkedIn  → perfil profissional', LINKEDIN_URL),
-  ],
-  orcamento: () => {
-    window.open(whatsappLink('Olá! Vim pelo terminal do seu site e quero um orçamento.'), '_blank', 'noopener,noreferrer');
-    return [t('Abrindo o WhatsApp… 🚀')];
-  },
-  whoami: () => [t('visitante (talvez um futuro cliente?)')],
-  ls: () => [t('sobre  skills  projetos  planos  contato')],
-};
-
-const CHIPS = ['help', 'sobre', 'skills', 'projetos', 'planos', 'contato'];
-const BOOT = [t('Bem-vindo ao terminal de Raphael Yankous.'), t("Digite 'help' para ver os comandos, ou toque em um atalho abaixo.")];
+import { BOOT, CHIPS, runCommand } from '../lib/terminal';
 
 /** Terminal interativo: o visitante explora o portfólio digitando comandos */
 const TerminalSection = () => {
@@ -55,18 +18,13 @@ const TerminalSection = () => {
   }, [lines]);
 
   const run = (raw) => {
-    const cmd = raw.trim().toLowerCase();
-    if (!cmd) return;
-    setHistory((h) => [cmd, ...h]);
+    const result = runCommand(raw);
+    if (!result) return;
+    setHistory((h) => [result.input, ...h]);
     setHIndex(-1);
-    if (cmd === 'clear') { setLines([]); return; }
-
-    let out;
-    if (COMMANDS[cmd]) out = COMMANDS[cmd]();
-    else if (cmd.startsWith('sudo')) out = [t('Boa tentativa 😏 permissão negada.')];
-    else out = [t(`comando não encontrado: ${cmd}. Digite 'help'.`)];
-
-    setLines((l) => [...l, { kind: 'in', text: cmd }, ...out.map((o) => ({ kind: 'out', ...o }))]);
+    if (result.clear) { setLines([]); return; }
+    if (result.openUrl) window.open(result.openUrl, '_blank', 'noopener,noreferrer');
+    setLines((l) => [...l, { kind: 'in', text: result.input }, ...result.output.map((o) => ({ kind: 'out', ...o }))]);
   };
 
   const onSubmit = (e) => { e.preventDefault(); run(value); setValue(''); };

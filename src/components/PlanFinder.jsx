@@ -1,47 +1,8 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, MessageCircle, RotateCcw, CheckCircle2 } from 'lucide-react';
-import { plans, whatsappLink } from '../data';
-
-// Cada resposta tem um "peso" 0..2 que aponta para START, PRO ou AUTHORITY
-const questions = [
-  {
-    id: 'goal',
-    title: 'Qual é o principal objetivo do site?',
-    options: [
-      { label: 'Apresentar meu negócio na internet', weight: 0 },
-      { label: 'Captar clientes e gerar contatos', weight: 1 },
-      { label: 'Dominar o nicho e ser achado no Google', weight: 2 },
-    ],
-  },
-  {
-    id: 'seo',
-    title: 'Quanto você precisa aparecer no Google?',
-    options: [
-      { label: 'Só preciso estar online', weight: 0 },
-      { label: 'É importante, mas não é tudo', weight: 1 },
-      { label: 'É essencial: quero SEO técnico avançado', weight: 2 },
-    ],
-  },
-  {
-    id: 'design',
-    title: 'Que nível de design você espera?',
-    options: [
-      { label: 'Limpo, direto e profissional', weight: 0 },
-      { label: 'Exclusivo, que passe autoridade', weight: 1 },
-      { label: 'Premium, com animações e página extra', weight: 2 },
-    ],
-  },
-];
-
-function recommend(answers) {
-  // SEO técnico só existe no AUTHORITY: se é essencial, a escolha já está feita
-  if (answers.seo?.weight === 2) return plans[2];
-  const avg = Object.values(answers).reduce((sum, a) => sum + a.weight, 0) / questions.length;
-  if (avg < 0.67) return plans[0];
-  if (avg < 1.5) return plans[1];
-  return plans[2];
-}
+import { whatsappLink } from '../data';
+import { questions, recommend, buildMessage } from '../lib/planFinder';
 
 const PlanFinder = () => {
   const [step, setStep] = useState(0);
@@ -55,13 +16,7 @@ const PlanFinder = () => {
   };
   const reset = () => { setAnswers({}); setStep(0); };
 
-  const message = plan
-    ? [
-        `Olá! Usei o quiz do seu site e o plano recomendado foi o ${plan.name} (R$ ${plan.price}).`,
-        ...questions.map((q) => `• ${q.title} ${answers[q.id].label}`),
-        'Podemos conversar?',
-      ].join('\n')
-    : '';
+  const message = plan ? buildMessage(plan, answers) : '';
 
   return (
     <section id="plano-ideal" className="py-24 border-t border-white/5 bg-[#080808] relative z-10 scroll-mt-20">
