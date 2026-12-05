@@ -91,7 +91,8 @@ export const plans = [
   {
     name: 'PRO',
     price: '1.900',
-    desc: 'Foco total em autoridade e conversão. O favorito dos profissionais.',
+    desc: 'Foco total em autoridade e conversão, para quem quer transmitir confiança e receber mais contatos.',
+    includes: 'START',
     features: ['Design Exclusivo & Premium', 'Botão Flutuante (Alta Conversão)', 'Integração Maps & Social', '1 Mês de Suporte Grátis'],
     highlight: true,
   },
@@ -99,7 +100,8 @@ export const plans = [
     name: 'AUTHORITY',
     price: '2.800',
     desc: 'Para quem quer dominar o nicho com tecnologia de ponta.',
-    features: ['SEO Técnico Avançado (Google)', 'Página Extra (Blog/Sobre)', 'Animações Premium', 'Configuração de E-mail Pro'],
+    includes: 'PRO',
+    features: ['SEO Técnico (meta tags, schema, sitemap)', 'Página Extra (ex.: Sobre ou Serviços)', 'Animações Premium', 'Configuração de E-mail Pro'],
     highlight: false,
   },
 ];
@@ -108,6 +110,6 @@ export const faqs = [
   { q: 'Qual o prazo de entrega?', a: 'Depende do plano e do tamanho do projeto. O prazo exato é combinado no briefing, antes de qualquer pagamento.' },
   { q: 'Como funciona o pagamento?', a: 'Combinamos as condições no briefing, incluindo forma de pagamento e eventual parcelamento. Tudo transparente e por escrito.' },
   { q: 'O site vai funcionar bem no celular?', a: 'Sim. Todo projeto é desenvolvido mobile-first e testado em diferentes tamanhos de tela.' },
-  { q: 'Preciso ter domínio e hospedagem?', a: 'Não. Ajudo a registrar o domínio e configuro a hospedagem, que já vem inclusa nos planos.' },
+  { q: 'Preciso ter domínio e hospedagem?', a: 'Não. Ajudo a registrar o domínio e configuro a hospedagem, que vem inclusa no 1º ano em todos os planos. A partir do 2º ano, a renovação é combinada com você, sem surpresa.' },
   { q: 'Posso pedir alterações depois?', a: 'Claro. Há ajustes durante o desenvolvimento e suporte após o lançamento, conforme o plano escolhido.' },
 ];
