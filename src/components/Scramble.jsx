@@ -31,7 +31,9 @@ const Scramble = ({ text }) => {
   }, [inView, text]);
 
   return (
-    <span ref={ref} aria-label={text}>
+    // texto real para leitores de tela (aria-label em <span> é ignorado); a animação é só visual
+    <span ref={ref}>
+      <span className="sr-only">{text}</span>
       <span aria-hidden="true">{out}</span>
     </span>
   );

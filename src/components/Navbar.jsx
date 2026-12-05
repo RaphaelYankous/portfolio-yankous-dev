@@ -28,6 +28,14 @@ const Navbar = () => {
     return () => observer.disconnect();
   }, []);
 
+  // Esc fecha o menu mobile
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
+
   return (
     <nav
       className={`fixed w-full z-50 top-0 px-6 backdrop-blur-md border-b transition-all duration-300 ${
@@ -82,6 +90,7 @@ const Navbar = () => {
           onClick={() => setOpen((o) => !o)}
           aria-label={open ? 'Fechar menu' : 'Abrir menu'}
           aria-expanded={open}
+          aria-controls="mobile-menu"
           className="md:hidden text-white hover:text-brand-primary transition-colors"
         >
           {open ? <X /> : <Menu />}
@@ -91,6 +100,7 @@ const Navbar = () => {
       <AnimatePresence>
         {open && (
           <motion.div
+            id="mobile-menu"
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
