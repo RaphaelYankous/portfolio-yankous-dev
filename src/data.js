@@ -83,7 +83,7 @@ export const process = [
 export const plans = [
   {
     name: 'START',
-    price: '1.200',
+    price: '900',
     desc: 'O essencial para colocar seu negócio online com rapidez e qualidade.',
     features: ['Landing Page Padrão', 'Design Responsivo (Mobile)', 'Botão de WhatsApp', 'Hospedagem Inclusa (1º ano)', '1 Rodada de Revisão'],
     highlight: false,
